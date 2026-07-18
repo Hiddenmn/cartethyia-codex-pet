@@ -1,5 +1,13 @@
 # Changelog
 
+## v2.1.1 — 2026-07-18
+
+- Reduced directional runner head width from 104.29% to 101.84% of the idle reference.
+- Corrected the first drag-running frame independently to remove the start-frame head-size pulse.
+- Re-aligned the right-running row to the v2.1 centroid and baseline, then regenerated the left row by exact framewise mirroring.
+- Added six release gates for absolute head width, pose-normalized head scale, and frame-to-frame head-width stability.
+- Preserved every non-directional animation and all sixteen look-direction frames from v2.1.0.
+
 ## v2.1.0 — 2026-07-17
 
 - Rebuilt eight generated animation strips around a shared Cartethyia identity reference.
