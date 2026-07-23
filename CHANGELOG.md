@@ -1,5 +1,14 @@
 # Changelog
 
+## v2.2 — 2026-07-23
+
+- Refined idle, waving, jumping, waiting, and review states with gentler expressions, smaller gestures, and restrained hair/cape secondary motion.
+- Re-anchored the internal frames of front-facing actions to reduce whole-character snapping while retaining exact neutral entry and exit frames.
+- Reduced the jump peak from 41 px to 28 px for a lighter, more compact hop.
+- Corrected the fourth directional-running frame's head width from 86 px to 80 px and reduced the cycle-wide head-width range from 5 px to 4 px.
+- Preserved all sixteen look-direction frames pixel-for-pixel from v2.1.1.
+- Expanded release validation to 72 gates covering structure, decoded PNG/WebP equality, continuity, internal recovery, jump arc, running proportions, and look-row preservation; all 72 passed.
+
 ## v2.1.1 — 2026-07-18
 
 - Reduced directional runner head width from 104.29% to 101.84% of the idle reference.

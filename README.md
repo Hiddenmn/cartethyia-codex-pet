@@ -4,9 +4,25 @@ An unofficial, non-commercial fan-made custom pet for the Codex desktop app, ins
 
 这是一个受《鸣潮》卡提希娅启发、为 Codex 桌面应用制作的非官方、非商业同人宠物。
 
-Current release / 当前版本：**v2.1.1**
+Current release / 当前版本：**v2.2**
 
 ![Cartethyia Codex Pet preview](preview.png)
+
+## v2.2 cuter, smoother animation update / 更可爱、更流畅的动作更新
+
+- Refined idle, waving, jumping, waiting, and review animations with gentler expressions, smaller gestures, and restrained secondary motion in the hair and cape.
+- Re-anchored the internal frames of front-facing actions to reduce whole-character side-to-side snapping while keeping exact neutral entry and exit frames.
+- Reduced the jump peak from 41 px to 28 px for a lighter, more compact hop.
+- Corrected the fourth directional-running frame's head width from 86 px to 80 px and reduced the full running-cycle head-width range from 5 px to 4 px.
+- Preserved all sixteen look-direction frames pixel-for-pixel from v2.1.1.
+- Passed all **72/72** structural, continuity, recovery, proportion, and preservation gates.
+
+- 优化待机、挥手、跳跃、等待与完成复核动作，通过更柔和的表情、更小巧的手势以及克制的发梢和披风滞后，让角色显得更可爱。
+- 重新锚定正面动作的内部帧，减少整个人物左右瞬移，同时保留完全一致的中性起始帧和结束帧。
+- 将跳跃峰值由 41 px 降至 28 px，改为更轻巧、紧凑的小跳。
+- 将方向跑步第 4 帧的头宽由 86 px 修正为 80 px，并将整段跑步循环的头宽波动由 5 px 收紧至 4 px。
+- v2.1.1 的 16 个环视方向帧全部逐像素保留。
+- 通过全部 **72/72** 项结构、连续性、动作回收、比例与保留性门槛。
 
 ## v2.1.1 drag-running proportion fix / 拖拽跑步比例修正
 
@@ -40,19 +56,20 @@ Current release / 当前版本：**v2.1.1**
 
 ## Verified improvement / 验证结果
 
-The release passed all 28 structural and continuity gates used for v2.1.0, plus 6 new head-proportion gates.
+The v2.2 atlas passed all **72/72** release gates at original RGBA resolution.
 
-| Metric | v2.1.0 | v2.1.1 |
+| Metric | v2.1.1 | v2.2 |
 |---|---:|---:|
-| Running median head width vs idle | +4.29% | +1.84% |
-| Pose-normalized running head scale vs idle | +6.49% | +3.44% |
-| Running horizontal centroid range | 0.82 px | 0.72 px |
-| Running baseline range | 1 px | 0 px |
-| Right/left running loop silhouette IoU | 0.827 / 0.827 | 0.818 / 0.818 |
+| Release gates passed | 34/34 | 72/72 |
+| Jump peak lift | 41 px | 28 px |
+| Fourth running-frame head width | 86 px | 80 px |
+| Running head-width range | 5 px | 4 px |
+| Idle horizontal centroid range | 0.72 px | 0.54 px |
+| Look-direction pixels changed | — | 0 |
 
-Codex currently switches pet states directly and does not expose crossfade or interpolation controls. v2.1.1 therefore combines stable anchors with matched on-screen head scale. A direction change between front-facing idle and side-facing drag-running can still be perceptible because orientation must change in one runtime state switch.
+Codex currently switches pet states directly and does not expose crossfade or interpolation controls. v2.2 reduces the visible cut by using exact neutral boundaries, stable anchors, smaller adjacent-frame changes, and more restrained motion. A direction change between front-facing idle and side-facing drag-running can still be perceptible because orientation must change in one runtime state switch.
 
-Codex 当前仍是直接切换宠物状态，没有开放淡入淡出或插值参数。因此 v2.1.1 同时使用稳定锚点和匹配的屏幕头部尺寸来减轻切换感。正面待机与侧面拖拽跑步之间仍可能看出方向瞬时变化，这是运行时机制的剩余限制。
+Codex 当前仍是直接切换宠物状态，没有开放淡入淡出或插值参数。v2.2 通过完全一致的中性边界、稳定锚点、更小的相邻帧变化和更克制的动作来减轻切换感。正面待机与侧面拖拽跑步之间仍可能看出方向瞬时变化，这是运行时机制的剩余限制。
 
 ## Features / 特性
 
@@ -81,7 +98,7 @@ Copy-Item .\pet.json, .\spritesheet.webp -Destination $dest -Force
 - `pet.json` — Codex custom-pet metadata
 - `preview.png` — contact-sheet preview of the finished atlas
 - `CHANGELOG.md` — release history
-- `QA-SUMMARY.md` — v2.1.1 validation summary
+- `QA-SUMMARY.md` — v2.2 validation summary
 - `NOTICE.md` — rights and fan-work notice
 - `SHA256SUMS` — integrity hashes for repository package files
 
