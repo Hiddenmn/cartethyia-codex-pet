@@ -1,88 +1,70 @@
-# Cartethyia Codex Pet / 卡提希娅 Codex 宠物
+# Cartethyia & Fleurdelys Codex Pet / 卡提希娅・芙露德莉斯 Codex 宠物
 
-An unofficial, non-commercial fan-made custom pet for the Codex desktop app, inspired by Cartethyia from *Wuthering Waves*.
+An unofficial, non-commercial, dual-form fan-made pet for the Codex desktop app, inspired by Cartethyia and Fleurdelys from *Wuthering Waves*.
 
-这是一个受《鸣潮》卡提希娅启发、为 Codex 桌面应用制作的非官方、非商业同人宠物。
+这是一个受《鸣潮》卡提希娅与芙露德莉斯启发、为 Codex 桌面应用制作的非官方、非商业双形态同人宠物。
 
-Current release / 当前版本：**v2.2**
+Current release / 当前版本：**v3.0**
 
-![Cartethyia Codex Pet preview](preview.png)
+![Cartethyia and Fleurdelys Codex Pet preview](preview.png)
 
-## v2.2 cuter, smoother animation update / 更可爱、更流畅的动作更新
+## v3.0 dual-form update / 双形态更新
 
-- Refined idle, waving, jumping, waiting, and review animations with gentler expressions, smaller gestures, and restrained secondary motion in the hair and cape.
-- Re-anchored the internal frames of front-facing actions to reduce whole-character side-to-side snapping while keeping exact neutral entry and exit frames.
-- Reduced the jump peak from 41 px to 28 px for a lighter, more compact hop.
-- Corrected the fourth directional-running frame's head width from 86 px to 80 px and reduced the full running-cycle head-width range from 5 px to 4 px.
-- Preserved all sixteen look-direction frames pixel-for-pixel from v2.1.1.
-- Passed all **72/72** structural, continuity, recovery, proportion, and preservation gates.
+- Three standard Codex actions now contain a complete Cartethyia → Fleurdelys → Cartethyia transformation loop:
+  - Hover / jumping, row 4: a light transformation hop.
+  - Blocked / failed, row 5: a protective transformation with 30% and 65% intermediate stages.
+  - Ready / review, row 8: a composed transformation with a 50% intermediate stage.
+- Ready and hover transitions use a close-fitting wind ring instead of a large effect envelope, reducing visual size jumps between adjacent frames.
+- Every transformation uses a deterministic mirrored return path and begins and ends on the exact same Cartethyia `idle0` pixels.
+- Fleurdelys uses a coordinated semi-chibi proportion: still mildly cute, but with a smaller apparent head and eyes and a more elongated silhouette than Cartethyia. The difference is intentional character design, while shared anchoring keeps the transition visually coherent.
+- Rows 0, 1, 2, 3, 6, 7, 9, and 10 are pixel-for-pixel identical to v2.2, so idle, drag-running, waving, waiting, processing, and all look directions retain their previous behavior.
+- The final atlas passed all **115/115** structural, continuity, closed-loop, proportion, preservation, and decoded-output QA gates.
 
-- 优化待机、挥手、跳跃、等待与完成复核动作，通过更柔和的表情、更小巧的手势以及克制的发梢和披风滞后，让角色显得更可爱。
-- 重新锚定正面动作的内部帧，减少整个人物左右瞬移，同时保留完全一致的中性起始帧和结束帧。
-- 将跳跃峰值由 41 px 降至 28 px，改为更轻巧、紧凑的小跳。
-- 将方向跑步第 4 帧的头宽由 86 px 修正为 80 px，并将整段跑步循环的头宽波动由 5 px 收紧至 4 px。
-- v2.1.1 的 16 个环视方向帧全部逐像素保留。
-- 通过全部 **72/72** 项结构、连续性、动作回收、比例与保留性门槛。
+- 三个 Codex 标准动作现在包含完整的“卡提希娅 → 芙露德莉斯 → 卡提希娅”变身闭环：
+  - 悬停 / 跳跃（第 4 行）：轻巧的跳跃变身。
+  - 阻塞 / 失败（第 5 行）：带 30% 和 65% 两级中间形态的防护变身。
+  - 就绪 / 复核（第 8 行）：带 50% 中间形态的从容变身。
+- 就绪与悬停过渡采用贴身风环，避免大范围特效放大相邻帧之间的视觉尺寸差。
+- 每段变身都使用确定性的镜像回程，并以像素完全一致的卡提希娅 `idle0` 作为首尾帧。
+- 芙露德莉斯采用协调的半 Q 比例：保留适度可爱感，但头部与眼睛的视觉比例略小、身形比卡提希娅更修长。两种形态的差异是有意设计，共用锚点则让衔接保持协调。
+- 第 0、1、2、3、6、7、9、10 行相对 v2.2 逐像素不变，因此待机、拖拽跑步、挥手、等待、处理中以及所有环视方向都保留原有表现。
+- 最终图集通过全部 **115/115** 项结构、连续性、闭环、比例、保留性和解码输出 QA 检查。
 
-## v2.1.1 drag-running proportion fix / 拖拽跑步比例修正
+## How the transformation is triggered / 如何触发变身
 
-- Reduced the directional runner's apparent head scale to match the idle state.
-- Corrected the first running frame separately so drag start no longer produces a one-frame head-size pulse.
-- Locked the right-running row to the v2.1 horizontal centroid and foot baseline, then mirrored it frame-by-frame for the left-running row.
-- Preserved all non-directional animations and all sixteen look-direction frames from v2.1.0.
-- Passed 28 structural/continuity gates plus 6 dedicated head-proportion gates.
+| Codex state | Atlas row | Result |
+|---|---:|---|
+| Hover / jumping | 4 | Move the pointer over the pet to play the transformation hop. / 将指针移到宠物上，播放跳跃变身。 |
+| Blocked / failed | 5 | Plays while the active task is blocked or failed. / 当前任务进入阻塞或失败状态时播放。 |
+| Ready / review | 8 | Plays when Codex enters the ready/review state. / Codex 进入就绪或复核状态时播放。 |
 
-- 缩小方向跑步动作的视觉头部尺寸，使其接近待机状态。
-- 单独修正跑步第一帧，避免开始拖拽时出现一帧式的“头部变大”脉冲。
-- 将右向跑步锁定到 v2.1 的水平重心与脚底基线，再逐帧镜像生成左向跑步。
-- 完整保留 v2.1.0 的其他动作以及 16 个环视方向帧。
-- 通过 28 项结构/连续性门槛和 6 项专门的头部比例门槛。
+The stock Codex runtime plays a non-idle action row for three complete cycles and then changes to the slow idle sequence. It does not expose a persistent form toggle, custom crossfade, interpolation, transition queues, or enter/exit metadata. External state changes can interrupt an action and replace it immediately. Therefore, v3.0 makes each available action internally smooth and closed, but it cannot guarantee an uninterrupted transformation or keep Fleurdelys active permanently.
 
-## v2.1.0 animation update / 动画优化
+Codex 原生运行时会把非待机动作完整播放三轮，然后进入慢速待机序列；目前没有开放持久形态开关、自定义淡入淡出、插值、过渡队列或进出场元数据。外部状态变化可能中断动作并立即替换当前状态。因此，v3.0 能保证现有动作内部平滑且闭环，但无法保证变身绝不被打断，也无法让芙露德莉斯永久保持显示。
 
-- Rebuilt the idle loop with a fixed baseline, scale, and horizontal anchor.
-- Added shared neutral entry/exit frames to waving, jumping, failed, waiting, processing, and review states.
-- Rebuilt jumping as neutral → anticipation → apex → landing → neutral.
-- Rebuilt directional running, removed unintended in-cell sliding, and derived the left cycle by framewise mirroring.
-- Normalized brightness and removed chroma-key spill while preserving transparency.
-- Kept all sixteen look-direction frames and the Codex v2 8 × 11 layout.
+This project does **not** modify Codex's `app.asar` or other application files.
 
-- 重做待机闭环，锁定脚底、缩放和水平重心。
-- 挥手、跳跃、失败、等待、处理中和完成复核动作统一使用中性入口与出口帧。
-- 跳跃调整为“站立 → 预备 → 顶点 → 落地 → 站立”。
-- 重做左右跑步循环，消除角色在单格中的横向漂移；左向跑步由右向帧逐格镜像得到。
-- 统一亮度并清除绿幕边缘残色，同时保留透明通道。
-- 保留 16 个环视方向帧以及 Codex v2 的 8 × 11 图集结构。
-
-## Verified improvement / 验证结果
-
-The v2.2 atlas passed all **72/72** release gates at original RGBA resolution.
-
-| Metric | v2.1.1 | v2.2 |
-|---|---:|---:|
-| Release gates passed | 34/34 | 72/72 |
-| Jump peak lift | 41 px | 28 px |
-| Fourth running-frame head width | 86 px | 80 px |
-| Running head-width range | 5 px | 4 px |
-| Idle horizontal centroid range | 0.72 px | 0.54 px |
-| Look-direction pixels changed | — | 0 |
-
-Codex currently switches pet states directly and does not expose crossfade or interpolation controls. v2.2 reduces the visible cut by using exact neutral boundaries, stable anchors, smaller adjacent-frame changes, and more restrained motion. A direction change between front-facing idle and side-facing drag-running can still be perceptible because orientation must change in one runtime state switch.
-
-Codex 当前仍是直接切换宠物状态，没有开放淡入淡出或插值参数。v2.2 通过完全一致的中性边界、稳定锚点、更小的相邻帧变化和更克制的动作来减轻切换感。正面待机与侧面拖拽跑步之间仍可能看出方向瞬时变化，这是运行时机制的剩余限制。
+本项目**不会**修改 Codex 的 `app.asar` 或其他应用文件。
 
 ## Features / 特性
 
 - Codex v2 sprite atlas: 1536 × 2288 lossless WebP, 8 columns × 11 rows
 - Nine standard animation states and sixteen look directions
 - Transparent background and reduced-motion neutral frame
-- `spriteVersionNumber` remains `2`; this is the Codex atlas format number, not the release version
+- `spriteVersionNumber` remains `2`; this is the Codex atlas-format number, not the release version
+- New fan-art frames generated with Codex's built-in `image_gen`, then normalized and assembled locally
+
+- Codex v2 图集：1536 × 2288 无损 WebP，8 列 × 11 行
+- 九种标准动画状态与十六个环视方向
+- 透明背景与减少动态效果时使用的中性帧
+- `spriteVersionNumber` 保持为 `2`；它是 Codex 图集格式编号，不是本项目版本号
+- 新增同人帧由 Codex 内置 `image_gen` 生成，再在本地完成归一化与图集组装
 
 ## Install / 安装
 
 1. Create `%USERPROFILE%\.codex\pets\cartethyia\` on Windows, or `${CODEX_HOME:-$HOME/.codex}/pets/cartethyia/` on macOS/Linux.
 2. Copy `pet.json` and `spritesheet.webp` into that directory.
-3. Open Codex **Settings → Pets**, then choose **卡提希娅**. If it is not listed yet, restart Codex once.
+3. Open Codex **Settings → Pets**, then choose **卡提希娅・芙露德莉斯**. If it is not listed yet, restart Codex once.
 
 Windows PowerShell example:
 
@@ -94,18 +76,18 @@ Copy-Item .\pet.json, .\spritesheet.webp -Destination $dest -Force
 
 ## Files / 文件
 
-- `spritesheet.webp` — final Codex v2 animation atlas
-- `pet.json` — Codex custom-pet metadata
-- `preview.png` — contact-sheet preview of the finished atlas
-- `CHANGELOG.md` — release history
-- `QA-SUMMARY.md` — v2.2 validation summary
-- `NOTICE.md` — rights and fan-work notice
-- `SHA256SUMS` — integrity hashes for repository package files
+- `spritesheet.webp` — final Codex v2 animation atlas / 最终 Codex v2 动画图集
+- `pet.json` — custom-pet metadata / 自定义宠物元数据
+- `preview.png` — contact-sheet preview / 图集预览
+- `CHANGELOG.md` — release history / 版本历史
+- `QA-SUMMARY.md` — v3.0 validation summary / v3.0 验证摘要
+- `NOTICE.md` — rights and fan-work notice / 权利与同人作品声明
+- `SHA256SUMS` — integrity hashes / 完整性哈希
 
 ## Rights notice / 权利说明
 
-This repository is a public fan-work distribution package, not an official or open-source release of the character artwork. No official source images are included. See [NOTICE.md](NOTICE.md) before redistributing or modifying the files.
+This public repository is a fan-work distribution package, not an official release and not an open-source grant for the underlying character artwork. No official reference images are included in the repository or release ZIP; references used during private production remain outside the public package. See [NOTICE.md](NOTICE.md) before redistributing or modifying the files.
 
-本仓库只是公开可见的同人分发包，并不代表角色美术采用开源许可；仓库中不含官方参考原图。转载或修改前请阅读 [NOTICE.md](NOTICE.md)。
+本公开仓库是同人作品分发包，不是官方发布，也不代表角色美术采用开源授权。仓库和发布 ZIP 均不包含官方参考原图；制作阶段私下使用的参考资料不会进入公开分发包。转载或修改前请阅读 [NOTICE.md](NOTICE.md)。
 
 The project was prepared with reference to Kuro Games' [Wuthering Waves Derivative Works Guidelines](https://wutheringwaves.kurogames.com/p/en/produce.html).
